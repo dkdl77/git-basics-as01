@@ -1,0 +1,19 @@
+name: review
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compile
+        run: python3 -m py_compile *.py
+
+      - name: Test calc
+        run: python3 -c "from calc import multiply; assert multiply(3, 4) == 12; print('calc ok')"
